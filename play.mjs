@@ -365,10 +365,11 @@ function achievements(){
    return '<div class="row quest '+(won?'won':'locked')+'">'+ico('medal')+'<div><b>'+name+'</b><span>'+desc+'</span><div class="progress"><i><u style="width:'+best/goal*100+'%"></u></i><small>'+(won?'Đã mở':fmt(best)+' / '+fmt(goal))+'</small></div></div></div>'
  }
  const section=(from,to)=>medals.slice(from,to).map((_,i)=>row(from+i)).join('')
- panel('<h2>Thành tựu · '+n+'/'+medals.length+'</h2><div class="tabs"><button id="newSet" aria-pressed="true">Thử thách mới</button><button id="baseSet" aria-pressed="false">Bộ gốc</button></div><div id="quests">'+section(8,14)+'</div><p class="small">Kỷ lục trên máy này. Hoàn thành ván để lưu tiến độ.</p><button class="play" id="ok">Đã rõ</button>')
+ const challenges=()=>section(14,medals.length)+section(8,14)
+ panel('<h2>Thành tựu · '+n+'/'+medals.length+'</h2><div class="tabs"><button id="newSet" aria-pressed="true">Thử thách mới</button><button id="baseSet" aria-pressed="false">Bộ gốc</button></div><div id="quests">'+challenges()+'</div><p class="small">Kỷ lục trên máy này. Hoàn thành ván để lưu tiến độ.</p><button class="play" id="ok">Đã rõ</button>')
  const swap=fresh=>{
    $('newSet').setAttribute('aria-pressed',String(fresh));$('baseSet').setAttribute('aria-pressed',String(!fresh))
-   $('quests').innerHTML=fresh?section(8,14):section(0,8)
+   $('quests').innerHTML=fresh?challenges():section(0,8)
    card.scrollTop=0
  }
  $('newSet').onclick=()=>swap(true)
