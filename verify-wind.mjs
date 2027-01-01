@@ -1,7 +1,7 @@
 import { strict as assert } from 'node:assert'
 import { starAt,comboLimit,countPoints,hit,windPhase } from './lib/score.mjs'
 import { medals,freshRun,recordHit,finalize,newlyEarned,windHits } from './lib/medals.mjs'
-assert.equal(medals.length,17)
+assert.equal(medals.length,19)
 assert.deepEqual([0,3999,4000,7399,7400,17600,19999,20000,21999,22000,24000,26000,28000,30000].map(starAt),[0,0,2,2,1,2,2,1,1,2,1,2,1,0])
 assert.equal(comboLimit(19999),1550)
 assert.equal(comboLimit(20000),1150)
@@ -55,8 +55,29 @@ assert.deepEqual(play([[20499,1],[24499,1],[26499,2]]).ids,[16])
 assert.deepEqual(play([[20500,1],[24499,1],[26499,2]]).ids,[])
 assert.deepEqual(play([[20100,2],[24499,1],[26499,2]]).ids,[])
 assert.equal(play([[19999,2],[20100,2],[20300,1]]).run.progress[16],1)
+// A round trip needs five consecutive hits in one combo, from either side.
+const oldAwards=Array.from({length:17},(_,i)=>i)
+const trip=regions=>regions.map((region,i)=>[500+i*300,region])
+for(const side of [1,2]){
+ const route=trip([side,0,3-side,0,side])
+ assert.equal(play(route.slice(0,4)).run.progress[17],4)
+ assert.deepEqual(newlyEarned(play(route,false).run,oldAwards),[17])
+ assert.equal(play([...route.slice(0,4),[2951,side]]).run.progress[17],4)
+}
+assert.equal(play(trip([1,0,2,0,0,1])).run.progress[17],4)
+assert.equal(play(trip([1,0,1,0,2,0,1])).run.progress[17],5)
+// Measure active time from the first to last hit, never across broken combos.
+const flight=seq(20,500,1000,1)
+assert.equal(play([...flight,[20499,1]]).run.progress[18],19)
+assert.deepEqual(newlyEarned(play([...flight,[20500,1]],false).run,oldAwards),[18])
+assert.equal(play([...flight,[20651,1],[21651,1]]).run.progress[18],19)
+assert.equal(play([...seq(11,0,1000,1),...seq(11,12000,1000,2)]).run.progress[18],10)
+const both=play([...trip([1,0,2,0,1]),...seq(19,2500,1000,1)]).run
+assert.deepEqual(newlyEarned(both,oldAwards),[17,18])
+assert.deepEqual(newlyEarned(both,[...oldAwards,17,18]),[])
+assert.deepEqual(freshRun().progress.slice(17),[0,0])
 let run=play(seq(160,0,130,i=>i%3)).run
-assert.deepEqual(newlyEarned(run,[0,1,2,3,4,5,6,7,8,9,10,11,12,13]),[15])
+assert.deepEqual(newlyEarned(run,[0,1,2,3,4,5,6,7,8,9,10,11,12,13]),[15,18])
 assert.deepEqual(newlyEarned(run,medals.map((_,i)=>i)),[])
 assert.deepEqual(newlyEarned(run,[]).filter(i=>i<8),[0,1,3,4,5,6,7])
 const rand=()=>Math.random()
@@ -65,4 +86,4 @@ for(let i=0;i<300;i++){
  for(let t=20;t<30000;t+=85+Math.floor(rand()*1700))a.push([t,Math.floor(rand()*3)])
  play(a)
 }
-console.log('17 medals checked, 3 new unlocks and edge cases, 300 simulated rounds passed.')
+console.log('19 medals checked, 2 new unlocks and edge cases, 300 simulated rounds passed.')

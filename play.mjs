@@ -360,12 +360,13 @@ function attachForm(){
 function achievements(){
  const n=stats.awards.length
  function row(i){
-   const [name,desc,goal]=medals[i],won=stats.awards.includes(i)
+   const [name,desc,goal,unit]=medals[i],won=stats.awards.includes(i)
    const best=won?goal:stats.best[i]
-   return '<div class="row quest '+(won?'won':'locked')+'">'+ico('medal')+'<div><b>'+name+'</b><span>'+desc+'</span><div class="progress"><i><u style="width:'+best/goal*100+'%"></u></i><small>'+(won?'Đã mở':fmt(best)+' / '+fmt(goal))+'</small></div></div></div>'
+   const progress=won?'Đã mở':fmt(best)+' / '+fmt(goal)+(unit?' '+unit:'')
+   return '<div class="row quest '+(won?'won':'locked')+'">'+ico('medal')+'<div><b>'+name+'</b><span>'+desc+'</span><div class="progress"><i><u style="width:'+best/goal*100+'%"></u></i><small>'+progress+'</small></div></div></div>'
  }
  const section=(from,to)=>medals.slice(from,to).map((_,i)=>row(from+i)).join('')
- const challenges=()=>section(14,medals.length)+section(8,14)
+ const challenges=()=>section(17,medals.length)+section(14,17)+section(8,14)
  panel('<h2>Thành tựu · '+n+'/'+medals.length+'</h2><div class="tabs"><button id="newSet" aria-pressed="true">Thử thách mới</button><button id="baseSet" aria-pressed="false">Bộ gốc</button></div><div id="quests">'+challenges()+'</div><p class="small">Kỷ lục trên máy này. Hoàn thành ván để lưu tiến độ.</p><button class="play" id="ok">Đã rõ</button>')
  const swap=fresh=>{
    $('newSet').setAttribute('aria-pressed',String(fresh));$('baseSet').setAttribute('aria-pressed',String(!fresh))
