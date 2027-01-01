@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preload" href="wild-photo.webp" as="image"><title>Vuốt Tóc Wild • Bay về Úc</title>
+<meta name="theme-color" content="#329efa">
+<style>
+@font-face{font-family:Nun;src:url('nunito.woff') format('woff');font-weight:400 1000;font-display:swap}
+:root{--ink:#111754;--sea:#1379d1;--tomato:#fa4934;--butter:#ffda2b;--paper:#fffcf2;--pad:clamp(15px,3.6vmin,48px);--stroke:clamp(2px,.34vmin,4px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{position:fixed;inset:0;overflow:hidden;margin:0;color:var(--ink);background:#42b5f7;font-family:Nun,Arial,sans-serif;font-size:16px;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
+#sky{position:absolute;inset:0;background:#59bdf9 url('harbour.webp') center center/100% 100% no-repeat}
+button,input{font:inherit;color:inherit;border:0;outline-offset:5px}
+button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.56em;font-weight:900;-webkit-text-stroke:.035em;transition:transform .14s,filter .14s;touch-action:manipulation}
+button:hover{transform:translateY(-3px) scale(1.035);filter:brightness(1.06)}
+button:active{transform:translateY(3px) scale(.985)}
+button:disabled{opacity:.75;cursor:wait} #actor{transform:translateZ(0)}
+[hidden]{display:none!important}button:focus-visible,input:focus-visible{outline:4px solid #1d77ee}
+svg{width:1.35em;height:1.35em;display:block;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;flex:none;overflow:visible}
+#menu,#scene,#sparkles,#game{position:absolute;inset:0;pointer-events:none}
+#scene{touch-action:none;pointer-events:auto;overflow:hidden;cursor:default}
+#actor{position:absolute;pointer-events:none;filter:drop-shadow(3px 8px 7px #17356629)}
+#menu button,#game button{pointer-events:auto}
+.panel{background:linear-gradient(white 52%,#fffae9);border:var(--stroke) solid var(--ink);border-radius:100px;box-shadow:inset 0 -4px #e4dfd6,0 .24em var(--ink),0 .42em .54em #00287836}
+.panel svg{width:1.68em;height:1.68em}
+#tools{position:absolute;right:var(--pad);top:max(var(--pad),env(safe-area-inset-top));display:flex;gap:14px}
+.circle{width:clamp(45px,6.1vmin,68px);aspect-ratio:1;padding:0;font-size:clamp(16px,2vmin,22px)}
+.circle svg{width:54%;height:54%;stroke-width:3}
+#home{position:absolute;left:28.1%;top:51.5%;transform:translate(-50%,-50%);width:min(41.8vw,63vh);display:flex;align-items:center;flex-direction:column}
+#title{display:block;position:relative;width:100%;height:auto;transform:rotate(-5deg);filter:drop-shadow(0 7px 1px #08367741);margin-bottom:7%;animation:float 5.4s ease-in-out infinite}
+@keyframes float{0%,100%{transform:rotate(-5deg) translateY(0)}50%{transform:rotate(-4.3deg) translateY(-5px)}}
+.play{border:clamp(3px,.55vmin,6px) solid var(--ink);box-shadow:inset 0 .115em 0 #ff9273,inset 0 -.14em #db302b,0 .15em var(--ink),0 .32em .4em #0028554a;color:#fffcee;background:linear-gradient(#ff7143,#ff4532 57%,#fa3e30);border-radius:6em;position:relative;overflow:hidden;font-weight:1000;text-shadow:0 .07em #bb2c2d;letter-spacing:.016em;-webkit-text-stroke:.05em}
+.play:before{content:"";position:absolute;width:15%;height:5%;background:#fff6;top:13%;left:13%;border-radius:50px;transform:rotate(-3deg)}
+#play{font-size:clamp(21px,min(2.49vw,3.72vh),54px);width:73%;min-height:2.56em;padding:.42em .45em;gap:.45em}
+.play svg{width:.94em;height:1.1em;fill:currentColor;stroke-width:1.5;filter:drop-shadow(0 .08em #c63629)}
+.sub{display:flex;align-items:center;justify-content:center;gap:3%;margin-top:5.2%;width:100%}
+.sub button{padding:.64em 1.03em;white-space:nowrap;font-size:clamp(15px,min(1.42vw,2.12vh),29px);min-width:40%;gap:.46em}
+#air{position:absolute;top:1.7%;left:22.7%;height:min(16vh,11vw);width:min(32vw,50vh);stroke:none;filter:drop-shadow(0 3px 3px #0980d154)}
+#airplane{transform-origin:76% 44%;animation:fly 4.8s ease-in-out infinite alternate}
+@keyframes fly{from{transform:translate(0px,0px) rotate(-16deg)}to{transform:translate(5px,-5px) rotate(-12deg)}}
+.twinkle{position:absolute;font-size:clamp(16px,2.6vw,46px);color:#fff9dd;stroke:none;filter:drop-shadow(0 1px 3px #ffd73f);animation:glint 3.4s infinite ease-in-out;pointer-events:none}
+@keyframes glint{0%,100%{transform:rotate(0deg) scale(.68);opacity:.75}50%{transform:rotate(15deg) scale(1.12);opacity:1}}
+#s1{right:5%;top:36%}#s2{right:8%;top:32%;width:.62em;animation-delay:-2s}#s3{left:51.5%;top:49%;width:.8em;animation-delay:-.6s}
+#cursor{position:absolute;width:clamp(56px,6.35vw,109px);height:auto;stroke:none;filter:drop-shadow(1px 4px 1px #170f404d);animation:swipe 2.5s infinite ease-in-out;pointer-events:none}
+@keyframes swipe{0%,100%{transform:translateY(-8%) rotate(-10deg)}50%{transform:translateY(60%) rotate(4deg)}}
+#say{position:absolute;left:70%;top:3%;font-size:clamp(15px,2.2vmin,26px);padding:.68em 1.19em;transform:translateX(-50%) rotate(3deg);max-width:70vw;text-align:center;pointer-events:none;-webkit-text-stroke:.035em;box-shadow:0 4px var(--ink);z-index:2}
+#say:after{content:"";position:absolute;bottom:-12px;right:40%;width:18px;height:18px;background:#fffae9;border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:rotate(45deg)}
+#game header{position:absolute;top:var(--pad);left:var(--pad);right:var(--pad);display:flex;align-items:center;justify-content:space-between;gap:12px}
+#hud{display:flex;font-size:clamp(20px,3.3vmin,36px);align-items:center;padding:.38em .86em;gap:.48em;min-width:6em;font-variant-numeric:tabular-nums;-webkit-text-stroke:.06em}
+#hud svg{width:1.31em;height:1.31em}
+#clock{display:flex;align-items:center;gap:14px;padding:10px 19px;position:absolute;top:0;left:50%;transform:translateX(-50%);font-size:clamp(18px,2.8vmin,36px);font-variant-numeric:tabular-nums;-webkit-text-stroke:.055em}
+#clock svg{width:1.25em;height:1.25em}
+#meter{background:#cad8e2;box-shadow:inset 0 3px #55709650;width:min(16vw,250px);height:16px;border-radius:3em;overflow:hidden}
+#time{min-width:1.8em;text-align:right}
+#meter i{display:block;width:100%;height:100%;background:#25ce9b;box-shadow:inset 0 3px #ffffff57;border-radius:3em}
+#combo{position:absolute;left:var(--pad);top:calc(var(--pad) + clamp(70px,9vh,105px));padding:5px 16px;color:#ffef5b;font-size:clamp(24px,4.2vmin,50px);-webkit-text-stroke:.16em var(--ink);paint-order:stroke fill;filter:drop-shadow(0 .09em var(--ink));transform:rotate(-7deg);font-weight:1000}
+#guide{position:absolute;bottom:max(4.5%,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);text-align:center;padding:.7em 1.25em;font-size:clamp(15px,2.25vmin,25px);width:max-content;max-width:91vw;-webkit-text-stroke:.025em}
+#guide strong{color:#e83326}
+#toast{position:absolute;right:var(--pad);top:calc(var(--pad) + 82px);padding:.66em 1em;font-size:clamp(14px,2vmin,23px);display:flex;align-items:center;gap:.75em;text-align:left;background:linear-gradient(#fff9b3,#ffe263);animation:pop .28s both}
+#toast svg{width:2em;height:2em}
+#toast small{display:block;font-size:.74em;color:#8c4909;letter-spacing:.08em}
+#bonus{position:absolute;width:clamp(60px,13vmin,125px);height:auto;stroke:none;filter:drop-shadow(0 0 11px #ffda30);transform:translate(-50%,-50%);animation:star 1s ease-in-out infinite}
+@keyframes star{50%{transform:translate(-50%,-50%) scale(1.16) rotate(9deg)}}
+#sparkles{overflow:hidden}
+.particle{position:absolute;animation:scatter .79s ease-out forwards;pointer-events:none;will-change:opacity,transform}
+.score{font-size:clamp(26px,4.6vmin,52px);-webkit-text-stroke:.145em var(--ink);paint-order:stroke fill;font-weight:900;filter:drop-shadow(0 .072em var(--ink));color:#ffe638}
+@keyframes scatter{0%{opacity:0;transform:scale(.6)}15%{opacity:1}80%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(1.11)}}
+dialog{padding:0;overflow:visible;border:0;background:none;max-height:none;max-width:none;color:var(--ink);width:min(460px,91vw);text-align:center}
+dialog::backdrop{background:#0a164c88;backdrop-filter:blur(6px)}
+#card{max-height:85dvh;position:relative;overflow:auto;overscroll-behavior:contain;padding:29px 26px 27px;border-radius:32px;border:4px solid var(--ink);background:var(--paper);box-shadow:inset 0 -8px #efdfc1,0 8px var(--ink);scrollbar-width:thin}
+dialog[open] #card{animation:pop .24s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(9px) scale(.94)}to{opacity:1;transform:none}}
+#close{position:absolute;top:-12px;right:-10px;width:43px;z-index:2;color:white;background:#fc5945;box-shadow:0 3px var(--ink),inset 0 -3px #c42e2e}
+h2{font-size:clamp(26px,4vh,36px);margin:0 0 16px;letter-spacing:-.03em;-webkit-text-stroke:.045em}
+#card .badge{width:64px;height:64px;margin:0 auto 8px}p{line-height:1.46;margin:14px 0}
+#card button{font-size:18px;padding:12px 18px;min-height:48px}
+#card .play{min-width:55%;border-width:3px}
+.row{background:white;display:flex;align-items:center;gap:12px;text-align:left;margin:8px 0;padding:11px 13px;border-radius:15px;border:2px solid #e7e4df}
+.row svg{width:35px;height:35px}.row b{font-size:17px;display:block;-webkit-text-stroke:.025em}.row span{display:block;font-size:14px;color:#4f5c7c}
+.locked{background:#eeede9}.locked svg{filter:grayscale(1);opacity:.56}
+.rank{padding:8px 13px}.rank.gold{background:#fff2a3;border-color:#ffca49}.rank em{font-style:normal;font-size:18px;color:#134f9f;margin-left:auto}.rank b{overflow-wrap:anywhere;min-width:0}
+.rank span{width:25px;font-size:18px;font-weight:900}
+.small{font-size:14px;color:#4c5879}.value{font-size:46px;line-height:1.12;-webkit-text-stroke:.06em;color:#0a71c9}
+#card .link{font-size:15px;background:none;color:#193779;text-decoration:underline;box-shadow:none;padding:8px;-webkit-text-stroke:0}
+input{width:100%;background:white;border:2px solid #c5cdd9;border-radius:15px;font-size:18px;padding:12px;text-align:center;outline-offset:0;user-select:text}
+form button{margin:13px auto 6px;width:100%}
+.flex{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:17px}
+hr{border:none;border-top:2px dashed #e2d6be;margin:18px 0}
+#failure{position:absolute;left:55%;top:50%;margin:0 2%;padding:18px;max-width:40%;text-align:center}
+#scene{isolation:isolate} #actor{will-change:contents} #play span{white-space:nowrap} .badge use[href="#playicon"]{fill:var(--tomato)}
+@media(max-aspect-ratio:11/10){
+ #sky{background-size:auto 100%;background-position:17% center}
+ #home{left:0;top:0;width:100%;height:100%;display:block;transform:none}
+ #title{position:absolute;top:5%;height:25%;width:70%;left:15%;object-fit:contain;margin:0}
+ #play{position:absolute;bottom:calc(6.7% + 52px);left:50%;margin-left:min(-120px,-32vw);width:max(240px,64vw);font-size:clamp(19px,3vh,35px);max-height:10vh;min-height:47px}
+ .sub{position:absolute;bottom:max(3.9%,env(safe-area-inset-bottom));left:0;margin:0;gap:10px}
+ .sub button{min-width:0;padding:.6em .9em;font-size:clamp(13px,3.8vw,20px)}
+ #tools{flex-direction:column;gap:10px;top:12px;right:12px}
+ #tools button,#pause{width:41px;height:41px;flex:none}
+ #air{left:-6%;width:34%;height:auto;top:5.5%;transform:rotate(-5deg)}
+ #s1{top:42%}#s2{top:46%}#s3{left:10%;top:33%}
+ #say{font-size:15px}
+ #clock{left:52%;gap:6px;padding:9px 11px}
+ #meter{width:14vw;height:13px}#hud{min-width:4em;padding:.41em .58em;gap:.28em}
+ #combo{top:calc(var(--pad) + 50px)}
+ #toast{top:auto;bottom:17%}
+ #failure{left:18%;max-width:64%}
+}
+@media(max-height:540px) and (min-aspect-ratio:11/10){
+ #home{width:min(42vw,61vh)}#play{font-size:clamp(15px,3.67vh,21px)}.sub button{font-size:clamp(12px,2.72vh,15px);padding:.5em .6em}#guide{bottom:4%;font-size:14px}
+ #card{padding:18px}#card .badge{width:42px;height:42px}
+}
+@media(max-height:670px) and (max-aspect-ratio:11/10){.sub button{padding:.45em .78em}#play{bottom:calc(5.4% + 48px)}}
+@media(prefers-reduced-motion:reduce){#title,#airplane,.twinkle,#cursor{animation:none}button{transition:none}}
+@media(max-aspect-ratio:11/10){
+ #cursor{width:clamp(46px,14vw,88px)}
+ #title{z-index:1}
+ #play{z-index:2}
+ #air{top:3%;left:-5%}
+ #say{white-space:normal;width:max-content}
+ #card{padding:26px 17px}
+ #hud,#clock{font-size:clamp(14px,4.6vw,21px)}
+}
+@media(max-width:390px){#meter{width:11vw}#hud{padding:.42em .35em;gap:.21em}#clock{left:55%;padding:8px 10px}#combo{font-size:21px}#card button{font-size:16px}}
+@media(min-aspect-ratio:21/10){#home{left:31%}#air{left:27%}}
+
+@media(max-aspect-ratio:3/5){
+ #game:before{content:"";display:block;position:absolute;left:50%;transform:translate(-50%,-50%) rotate(-4deg);top:calc(50% - 59vw + 38px);width:64vw;height:min(40vw,100% - 126vw - 95px);background:url('logo.webp') center/contain no-repeat;filter:drop-shadow(0 5px 1px #08367741)}
+ #combo{top:calc(100% - 125vw - 7px);left:50%;transform:translateX(-50%) rotate(-5deg);white-space:nowrap;font-size:clamp(24px,7vw,38px)}
+}
+@media(max-aspect-ratio:11/10){#title{pointer-events:none}#tools{z-index:3}}
+
+.tabs{display:flex;background:#e6ecf6;gap:4px;padding:4px;border-radius:18px;margin-bottom:12px}
+#card .tabs button{flex:1;padding:6px 8px;border-radius:15px;background:none;font-size:16px;min-height:38px}
+#card .tabs button[aria-pressed=true]{background:#146bc8;color:white;box-shadow:0 2px #112258}
+#ranks .rank{padding:6px 12px;margin:5px 0}
+#ranks .mine{background:#d6fff4;border-color:#12b69a}
+#saved{color:#11695e;font-size:16px;font-weight:900}
+#sync{margin:14px 0}
+#note{margin:9px 0 2px}
+#card #localSave{min-height:28px;margin:4px 0;padding:2px}
+#card #entry{margin:0}
+#card #entry + .flex{margin-top:8px}
+#card #share{margin:8px 0}
+@media(max-height:830px){#card{padding-top:18px;padding-bottom:15px}#card .badge{width:44px;height:44px}#card p{margin:8px 0}#card h2{margin-bottom:10px}#card hr{margin:10px 0}}
+#wind{position:absolute;left:50%;transform:translateX(-50%);bottom:max(4%,env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:center;gap:.78em;white-space:nowrap;padding:.55em 1em;background:linear-gradient(#1786df,#075bbc);border:3px solid var(--ink);color:white;box-shadow:inset 0 3px #8fdcff,0 4px var(--ink),0 8px 20px #101d5340;font-size:clamp(15px,2.1vmin,25px)}
+#wind svg{width:1.9em;height:1.9em}
+#wind b{font-weight:1000;display:block;line-height:1.12}
+#wind small{font-size:max(12px,.74em);color:#d6ffff;font-weight:800}
+#windCount{font-size:1.14em;font-weight:1000;color:#fff587}
+#steps{display:flex;gap:.22em;align-items:center}
+#steps i{display:block;width:1.12em;aspect-ratio:1;clip-path:polygon(50% 0,65% 32%,100% 37%,75% 62%,80% 100%,50% 81%,20% 100%,25% 62%,0 37%,35% 32%);background:#79b5ec}
+#steps .current{background:white;transform:scale(1.21)}
+#steps .filled{background:linear-gradient(165deg,#fffbb4,#ffdd27 48%,#ff9a00)}
+#steps .missed{background:#184788}
+#card .quest{padding:10px 12px;margin:9px 0;gap:10px}
+.quest>div{flex:1}
+.quest.locked{background:white;border-color:#d9e0ed}
+.quest.won{background:#fff6cd;border-color:#ffce49}
+.quest .progress{display:flex;gap:10px;align-items:center;margin-top:5px}
+.progress i{flex:1;height:7px;border-radius:6px;background:#e1e9f5;overflow:hidden;box-shadow:inset 0 1px 2px #1517541c}
+.progress u{display:block;height:100%;border-radius:6px;background:#1494e5}
+.won .progress u{background:#ffb012}
+.progress small{font-size:13px;color:#1663a0;font-weight:900}
+.won small{color:#89500e}
+#card .tabs #newSet{flex:1.5}
+#bonus{width:clamp(67px,11.4vmin,118px);filter:drop-shadow(0 0 7px #ffbe16)}
+@media(max-width:440px){#wind{gap:8px;font-size:15px;padding:8px 12px}#steps{gap:3px}#steps i{width:15px}#toast{max-width:91vw;bottom:16%}#card .tabs #newSet{flex:1.65}}
+@media(max-height:470px){#wind{font-size:14px;padding:5px 12px}#wind small{display:none}#wind svg{width:1.4em;height:1.4em}}
+@media(prefers-reduced-motion:reduce){#bonus,#toast{animation:none}}
+</style></head>
+<body><meta name="description" content="Tiễn Wild về Úc bằng một cuộc thi vuốt tóc 30 giây, săn combo và 14 thành tựu vui nhộn.">
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden">
+<defs>
+<linearGradient id="sunny" x2=".3" y2="1"><stop stop-color="#fff482"/><stop offset=".51" stop-color="#ffcf16"/><stop offset="1" stop-color="#ff870b"/></linearGradient>
+<linearGradient id="bodyjet" x2="0" y2="1"><stop stop-color="white"/><stop offset=".64" stop-color="#fffbef"/><stop offset="1" stop-color="#99c8ef"/></linearGradient>
+</defs>
+<symbol id="windIcon" viewBox="0 0 44 44"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M5 15H22C32 15 30 3 23 5Q20 6 20 8M3 22H34C44 22 42 9 35 11Q32 11 32 14M8 29H25C35 29 33 41 26 39Q23 39 23 36"/></g></symbol>
+<symbol id="star" viewBox="0 0 40 40"><path d="M20 0 Q23 17 39 20 Q23 23 20 40 Q17 23 1 20 Q17 17 20 0Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="cup" viewBox="0 0 48 48" stroke="#532942" stroke-width="2.6"><path d="M12 9H3Q4 25 17 24M36 9h9q-1 16-14 15" stroke-width="4.6" stroke="#b65b0a"/><path d="M10 5h28l-2 13q-1 9-9 12v5h6v5H15v-5h6v-5q-8-3-9-12Z" fill="url(#sunny)"/><path d="M15 9h17" stroke="#fffba0"/><path d="m24 11 2.1 4.2 4.8.7-3.4 3.4.8 4.5-4.3-2.2-4.3 2.2.8-4.5-3.4-3.4 4.8-.7Z" fill="#fff5a4" stroke="#ec8d05" stroke-width="1.5"/><rect x="11" y="39" width="26" height="6" rx="2" fill="#ac613b"/></symbol>
+<symbol id="medal" viewBox="0 0 48 48" stroke="#301747" stroke-width="2.5"><path d="m12 23-7 21 10-4 5 6 5-18 5 18 6-7 8 4-8-21" fill="#ff5241"/><circle cx="24" cy="19" r="17" fill="url(#sunny)"/><circle cx="24" cy="19" r="13" stroke="#f49600" stroke-width="1.6"/><path d="m24 8 3.25 6.6 7.25 1.1-5.2 5.1 1.2 7.3-6.5-3.4-6.5 3.4 1.2-7.3-5.2-5.1 7.25-1.1Z" fill="#fff5a2" stroke="#b86012" stroke-width="1.5"/></symbol>
+<symbol id="playicon" viewBox="0 0 24 24"><path d="M4 4Q4 .5 7 2l15 9q1.4 1 0 2L7 22q-3 1.5-3-2Z"/></symbol>
+<symbol id="helpicon" viewBox="0 0 24 24"><path d="M6.5 7c0-6 11-6 11 0 0 4.5-5.5 3.5-5.5 8M12 20v.2" stroke-width="4"/></symbol>
+<symbol id="finger" viewBox="0 0 96 104" stroke="#111752" stroke-width="4"><g transform="rotate(-24 54 56)"><path d="M37 59V17C37 5 51 5 52 17v27c1-8 13-8 14 0 4-5 13-3 14 4 7-3 11 1 11 9 0 20-8 26-14 32l-1 7H42l-1-9-19-23q-4-6 1-10t14 5Z" fill="url(#bodyjet)"/><path d="M52 44v11m14-11v12m14-8v10" stroke="#7a96ca" stroke-width="3"/><rect x="37" y="85" width="44" height="13" rx="6" fill="white"/></g><path d="M14 38h-8m13-9-7-5m16 0-2-9" stroke="#fff" stroke-width="5"/></symbol>
+</svg>
+<div id="sky"></div>
+<div id="scene"><canvas id="actor" aria-label="Wild với mái tóc dài ngang vai. Kéo trên tóc để vuốt."></canvas></div>
+<div id="menu">
+<svg id="air" viewBox="0 0 470 164" aria-hidden="true">
+<path d="M4 133C96 118 118 29 72 53S130 161 279 96" fill="none" stroke="white" stroke-width="3.6" stroke-dasharray="10 12" opacity=".87"/>
+<g id="airplane" transform="rotate(-16 370 66)">
+<path d="M355 63 325 17Q324 13 338 14L394 56" fill="#e0f7ff"/><path d="M305 65 284 26q-3-6 14-5l43 37" fill="#ff4730"/>
+<path d="M304 54q64-4 109-4c32 0 42 17 36 23-9 11-101 9-133 0l-30-13Z" fill="url(#bodyjet)"/>
+<path d="M292 58q9 5 54 9l-23 2-18-3Z" fill="#83b1d7"/>
+<path d="m312 63-30 15 20 1 35-16Z" fill="#fff"/>
+<path d="m415 55 19-1 8 6-23 2Z" fill="#1b508e"/>
+<path d="M342 59h62" stroke="#2c609b" stroke-width="5.5" stroke-dasharray="1 10"/>
+<path d="m363 79 15 4-61 36-14-3Z" fill="#93b6db"/>
+<path d="M370 69h30l-76 48h-23Z" fill="url(#bodyjet)"/><path d="M320 104h23l-19 13h-23Z" fill="#f3442a"/>
+<path d="M365 90q-7-7 3-12h22v14Z" fill="#ff4b2d"/><ellipse cx="389" cy="85" rx="5" ry="7" fill="#284069" stroke="white" stroke-width="2"/>
+</g></svg>
+<svg class="twinkle" id="s1"><use href="#star"/></svg><svg class="twinkle" id="s2"><use href="#star"/></svg><svg class="twinkle" id="s3"><use href="#star"/></svg>
+<div id="home">
+<img id="title" src="logo.webp" alt="Vuốt Tóc Wild" draggable="false">
+<button id="play" class="play" disabled><svg><use href="#playicon"/></svg><span>CHƠI NGAY</span></button>
+<div class="sub">
+<button class="panel" id="board"><svg><use href="#cup"/></svg>Bảng điểm</button>
+<button class="panel" id="badges"><svg><use href="#medal"/></svg>Thành tựu</button>
+</div></div>
+<div id="tools">
+<button id="how" class="circle panel" aria-label="Cách chơi" title="Cách chơi"><svg><use href="#helpicon"/></svg></button>
+<button id="full" class="circle panel" aria-label="Toàn màn hình" title="Toàn màn hình"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></button>
+</div></div>
+<div id="game" hidden>
+<header>
+<div id="hud" class="panel"><svg><use href="#cup"/></svg><span id="score">0</span></div>
+<div id="clock" class="panel"><svg viewBox="0 0 24 24"><circle cx="12" cy="14" r="8.5" fill="#b2f5fc"/><path d="M10 2h4m-2 0v3m7 2 2-2M12 9v5l3 1"/></svg><div id="meter"><i></i></div><span id="time">30s</span></div>
+<button id="pause" class="circle panel" aria-label="Tạm dừng"><svg viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="5"/></svg></button>
+</header>
+<div id="combo" hidden></div>
+<div id="guide" class="panel">Vuốt dọc hai bên tóc để ghi điểm!</div>
+<div id="wind" class="panel" hidden><svg><use href="#windIcon"/></svg><div><b>Gió Sydney</b><small>Đổi bên mỗi 2 giây</small></div><div id="steps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><strong id="windCount">0/5</strong></div>
+<svg id="bonus" viewBox="0 0 86 86" hidden><circle cx="43" cy="43" r="28" stroke="#151754" stroke-width="5" fill="#11165188"/><circle id="starTimer" cx="43" cy="43" r="28" pathLength="100" stroke-dasharray="100 100" transform="rotate(-90 43 43)" stroke="#ffe544" stroke-width="4"/><use href="#star" color="#ffe027" x="22" y="22" width="42" height="42"/><use href="#star" color="white" x="56" y="10" width="25" height="25"/><use href="#star" color="white" x="9" y="42" width="21" height="21"/></svg>
+</div>
+<svg id="cursor" viewBox="0 0 96 104"><use href="#finger"/></svg>
+<div id="sparkles"></div>
+<div class="panel" id="say" hidden></div>
+<div class="panel" id="toast" hidden role="status"></div>
+<dialog id="modal"><div id="card"></div><button class="panel circle" id="close" aria-label="Đóng"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button></dialog>
+<button id="failure" class="panel" hidden>Thử tải lại Wild</button>
+<script src="wild3.js" defer></script>
+</body></html>

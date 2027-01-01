@@ -1,0 +1,2 @@
+SAMPLES=${1:-16} blender -b -t 8 --factory-startup --python-exit-code 1 -P character.py >/tmp/wlog 2>&1
+tail -16 /tmp/wlog
